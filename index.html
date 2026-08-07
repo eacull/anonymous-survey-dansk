@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anonym undersøgelse om kvinders tryghed i Aarhus' offentlige rum.">
+  <title>Tryg i Aarhus · Anonym undersøgelse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Gå til toppen">
+      <span class="brand-mark" aria-hidden="true">5</span>
+      <span><strong>Tryg i Aarhus</strong><small><span class="lang-da">FN's verdensmål 5</span><span class="lang-en">UN Sustainable Development Goal 5</span></small></span>
+    </a>
+    <div class="language-switch" role="group" aria-label="Vælg sprog / Choose language">
+      <button type="button" data-language="da" aria-pressed="true">Dansk</button>
+      <button type="button" data-language="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span class="lang-da">Anonym tryghedsundersøgelse</span><span class="lang-en">Anonymous safety survey</span></p>
+        <h1><span class="lang-da">Hvordan opleves Aarhus efter mørkets frembrud?</span><span class="lang-en">How does Aarhus feel after dark?</span></h1>
+        <p class="lede"><span class="lang-da">Hjælp os med at forstå tryghed i byens offentlige rum – med særligt fokus på kvinder og piger.</span><span class="lang-en">Help us understand safety in the city's public spaces, with particular attention to women and girls.</span></p>
+      </div>
+      <aside class="hero-card">
+        <p class="card-kicker"><span class="lang-da">Før du begynder</span><span class="lang-en">Before you begin</span></p>
+        <ul>
+          <li><span class="lang-da">Ca. 5 minutter</span><span class="lang-en">About 5 minutes</span></li>
+          <li><span class="lang-da">For personer på 16 år eller derover</span><span class="lang-en">For people aged 16 or older</span></li>
+          <li><span class="lang-da">Ingen navn, kontaktoplysninger eller præcis adresse</span><span class="lang-en">No name, contact details, or exact address</span></li>
+          <li><span class="lang-da">Du kan springe spørgsmål over</span><span class="lang-en">You may skip questions</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="notice" aria-labelledby="purpose-heading">
+      <div>
+        <p class="eyebrow"><span class="lang-da">Formål og privatliv</span><span class="lang-en">Purpose and privacy</span></p>
+        <h2 id="purpose-heading"><span class="lang-da">Dine svar bruges kun samlet.</span><span class="lang-en">Your answers are used only in aggregate.</span></h2>
+      </div>
+      <div>
+        <p><span class="lang-da">Undersøgelsen er del af et skoleprojekt om FN's verdensmål 5. Svarene sendes til projektgruppen og gemmes ikke i en offentlig database.</span><span class="lang-en">This survey is part of a school project about UN Goal 5. Responses are emailed to the project group and are not stored in a public database.</span></p>
+        <p><strong><span class="lang-da">Beskriv ikke en hændelse, og skriv ikke navn, kontaktoplysninger eller et præcist sted.</span><span class="lang-en">Do not describe an incident or provide a name, contact details, or an exact location.</span></strong></p>
+        <p class="fine-print"><span class="lang-da">Deltagelse er frivillig. Du kan stoppe når som helst. Cloudflare behandler tekniske forbindelsesdata for at levere formularen og beskytte den mod misbrug.</span><span class="lang-en">Participation is voluntary. You can stop at any time. Cloudflare processes technical connection data to deliver the form and protect it from abuse.</span></p>
+      </div>
+    </section>
+
+    <form id="survey-form" novalidate>
+      <div class="form-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+      <section class="form-section consent-section" aria-labelledby="consent-heading">
+        <p class="section-number">00</p>
+        <div class="section-content">
+          <h2 id="consent-heading"><span class="lang-da">Samtykke</span><span class="lang-en">Consent</span></h2>
+          <label class="consent-card">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span><span class="lang-da">Jeg er fyldt 16 år og accepterer, at mine anonyme svar må bruges i projektet.</span><span class="lang-en">I am aged 16 or older and agree that my anonymous answers may be used in the project.</span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="section-a">
+        <p class="section-number">01</p>
+        <div class="section-content">
+          <h2 id="section-a"><span class="lang-da">Om dig</span><span class="lang-en">About you</span></h2>
+          <p class="section-intro"><span class="lang-da">Kun brede kategorier.</span><span class="lang-en">Broad categories only.</span></p>
+
+          <fieldset><legend><span class="q-code">A1</span> <span class="lang-da">Hvilken aldersgruppe tilhører du?</span><span class="lang-en">What is your age group?</span></legend><div class="option-grid compact" data-options="age"></div></fieldset>
+          <fieldset><legend><span class="q-code">A2</span> <span class="lang-da">Hvordan beskriver du dit køn?</span><span class="lang-en">How do you describe your gender?</span></legend><div class="option-grid" data-options="gender"></div></fieldset>
+          <fieldset><legend><span class="q-code">A3</span> <span class="lang-da">Hvilken tilknytning har du til Aarhus?</span><span class="lang-en">What is your connection to Aarhus?</span></legend><div class="option-grid" data-options="connection"></div></fieldset>
+          <fieldset><legend><span class="q-code">A4</span> <span class="lang-da">Hvor ofte færdes du i Aarhus' offentlige rum efter mørkets frembrud?</span><span class="lang-en">How often are you in Aarhus public spaces after dark?</span></legend><div class="option-grid" data-options="frequency"></div></fieldset>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="section-b">
+        <p class="section-number">02</p>
+        <div class="section-content">
+          <h2 id="section-b"><span class="lang-da">Hvor tryg føler du dig?</span><span class="lang-en">How safe do you feel?</span></h2>
+          <p class="section-intro"><span class="lang-da">Vælg ét svar for hver situation, du ønsker at besvare.</span><span class="lang-en">Choose one answer for each situation you wish to answer.</span></p>
+          <div id="safety-questions" class="scale-list"></div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="section-c">
+        <p class="section-number">03</p>
+        <div class="section-content">
+          <h2 id="section-c"><span class="lang-da">Utryghed og transportvalg</span><span class="lang-en">Safety concerns and travel choices</span></h2>
+          <fieldset data-limit="3"><legend><span class="q-code">C1</span> <span class="lang-da">Hvilke forhold får dig oftest til at føle dig mindre tryg?</span><span class="lang-en">Which factors most often make you feel less safe?</span> <small><span class="lang-da">Vælg højst 3.</span><span class="lang-en">Choose up to 3.</span></small></legend><div class="option-grid" data-options="factors"></div><p class="limit-message" role="alert"></p></fieldset>
+          <fieldset><legend><span class="q-code">C2</span> <span class="lang-da">Har bekymring for tryghed inden for de seneste 12 måneder fået dig til at gøre noget af dette i Aarhus?</span><span class="lang-en">In the past 12 months, have safety concerns caused you to do any of these in Aarhus?</span> <small><span class="lang-da">Vælg alle relevante.</span><span class="lang-en">Select all that apply.</span></small></legend><div class="option-grid" data-options="travel"></div></fieldset>
+        </div>
+      </section>
+
+      <section class="form-section optional" aria-labelledby="section-d">
+        <p class="section-number">04</p>
+        <div class="section-content">
+          <div class="optional-badge"><span class="lang-da">Frivilligt afsnit</span><span class="lang-en">Optional section</span></div>
+          <h2 id="section-d"><span class="lang-da">Oplevet utryghed</span><span class="lang-en">Safety experience</span></h2>
+          <p class="section-intro"><strong><span class="lang-da">Beskriv ikke en hændelse eller et præcist sted.</span><span class="lang-en">Do not describe an incident or exact location.</span></strong></p>
+          <div id="experience-questions"></div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="section-e">
+        <p class="section-number">05</p>
+        <div class="section-content">
+          <h2 id="section-e"><span class="lang-da">Prioriteter for Aarhus</span><span class="lang-en">Priorities for Aarhus</span></h2>
+          <fieldset data-limit="3"><legend><span class="q-code">E1</span> <span class="lang-da">Hvilke ændringer ville bedst forbedre kvinders tryghed i Aarhus' offentlige rum?</span><span class="lang-en">Which changes would most improve women's safety in Aarhus public spaces?</span> <small><span class="lang-da">Vælg højst 3.</span><span class="lang-en">Choose up to 3.</span></small></legend><div class="option-grid" data-options="improvements"></div><p class="limit-message" role="alert"></p></fieldset>
+          <fieldset><legend><span class="q-code">E2</span> <span class="lang-da">Hvor stor tillid har du til, at lokale myndigheder lytter og handler på bekymringer om kvinders tryghed?</span><span class="lang-en">How confident are you that local authorities listen and act on women's safety concerns?</span></legend><div class="option-grid" data-options="confidence"></div></fieldset>
+          <label class="text-question" for="one-change"><span><span class="q-code">E3</span> <span class="lang-da">Uden at nævne en person, et præcist sted eller en hændelse: Hvilken enkelt ændring ville gøre den største forskel?</span><span class="lang-en">Without naming a person, exact place, or incident, what one change would make the biggest difference?</span></span><textarea id="one-change" name="one_change" maxlength="500" rows="4"></textarea><small><span id="char-count">0</span>/500</small></label>
+        </div>
+      </section>
+
+      <div class="submit-panel">
+        <div>
+          <p class="eyebrow"><span class="lang-da">Klar til at sende?</span><span class="lang-en">Ready to submit?</span></p>
+          <h2><span class="lang-da">Tak for dit bidrag.</span><span class="lang-en">Thank you for contributing.</span></h2>
+          <p><span class="lang-da">Kontrollér, at du ikke har skrevet identificerende oplysninger.</span><span class="lang-en">Please check that you have not entered identifying information.</span></p>
+        </div>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="submit-button" type="submit"><span class="lang-da">Send anonymt svar</span><span class="lang-en">Submit anonymous response</span></button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="support" aria-labelledby="support-heading">
+      <div><p class="eyebrow"><span class="lang-da">Har du brug for hjælp?</span><span class="lang-en">Need support?</span></p><h2 id="support-heading"><span class="lang-da">Dette er ikke en alarm- eller anmeldelsestjeneste.</span><span class="lang-en">This is not an emergency or reporting service.</span></h2></div>
+      <div class="support-grid">
+        <a href="tel:112"><strong>112</strong><span class="lang-da">Akut fare</span><span class="lang-en">Immediate danger</span></a>
+        <a href="tel:114"><strong>114</strong><span class="lang-da">Ikke-akut politi</span><span class="lang-en">Non-emergency police</span></a>
+        <a href="tel:1888"><strong>1888</strong><span class="lang-da">Lev Uden Vold · døgnåben og anonym</span><span class="lang-en">Lev Uden Vold · 24/7 and anonymous</span></a>
+        <a href="tel:+4578463543"><strong>78 46 35 43</strong><span class="lang-da">Center for Voldtægtsofre, AUH</span><span class="lang-en">Centre for Victims of Sexual Assault, AUH</span></a>
+      </div>
+    </section>
+  </main>
+  <footer><span>Group 5 · SDG 5 · Aarhus</span><span><span class="lang-da">Anonym feltundersøgelse</span><span class="lang-en">Anonymous fieldwork survey</span></span></footer>
+</body>
+</html>
