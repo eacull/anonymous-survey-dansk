@@ -49,7 +49,8 @@ export async function onRequestPost(context){
   }
 
   try{
-    const apiKey=String(context.env.RESEND_API_KEY).trim().replace(/^['"]|['"]$/g,"");
+    const configuredKey=String(context.env.RESEND_API_KEY).trim();
+    const apiKey=configuredKey.match(/\bre_[A-Za-z0-9_-]+\b/)?.[0] || configuredKey.replace(/^['"]|['"]$/g,"");
     const resend=new Resend(apiKey);
     const {error}=await resend.emails.send({
       from:context.env.SURVEY_FROM,
