@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Anonym undersøgelse om kvinders tryghed i Aarhus' offentlige rum.">
-  <meta name="theme-color" content="#17365d">
   <title>Tryg i Aarhus · Anonym undersøgelse</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -22,10 +21,10 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="survey-title">
+    <section class="hero">
       <div>
         <p class="eyebrow"><span class="lang-da">Anonym tryghedsundersøgelse</span><span class="lang-en">Anonymous safety survey</span></p>
-        <h1 id="survey-title"><span class="lang-da">Kvinders tryghed i det offentlige rum</span><span class="lang-en">Women’s safety in public spaces</span></h1>
+        <h1><span class="lang-da">Hvordan opleves Aarhus efter mørkets frembrud?</span><span class="lang-en">How does Aarhus feel after dark?</span></h1>
         <p class="lede"><span class="lang-da">Hjælp os med at forstå tryghed i byens offentlige rum – med særligt fokus på kvinder og piger.</span><span class="lang-en">Help us understand safety in the city's public spaces, with particular attention to women and girls.</span></p>
       </div>
       <aside class="hero-card">
@@ -42,7 +41,7 @@
     <section class="notice" aria-labelledby="purpose-heading">
       <div>
         <p class="eyebrow"><span class="lang-da">Formål og privatliv</span><span class="lang-en">Purpose and privacy</span></p>
-        <h2 id="purpose-heading"><span class="lang-da">Anonym, frivillig og samlet.</span><span class="lang-en">Anonymous, voluntary and aggregated.</span></h2>
+        <h2 id="purpose-heading"><span class="lang-da">Dine svar bruges kun samlet.</span><span class="lang-en">Your answers are used only in aggregate.</span></h2>
       </div>
       <div>
         <p><span class="lang-da">Undersøgelsen er del af et skoleprojekt om FN's verdensmål 5. Svarene sendes til projektgruppen og gemmes ikke i en offentlig database.</span><span class="lang-en">This survey is part of a school project about UN Goal 5. Responses are emailed to the project group and are not stored in a public database.</span></p>
@@ -52,13 +51,9 @@
     </section>
 
     <form id="survey-form" novalidate>
-      <div class="step-status" aria-live="polite">
-        <span id="step-count">1 / 6</span>
-        <span id="step-name"><span class="lang-da">Samtykke</span><span class="lang-en">Consent</span></span>
-      </div>
       <div class="form-progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-      <section class="form-section consent-section" data-step="0" aria-labelledby="consent-heading">
+      <section class="form-section consent-section" aria-labelledby="consent-heading">
         <p class="section-number">00</p>
         <div class="section-content">
           <h2 id="consent-heading"><span class="lang-da">Samtykke</span><span class="lang-en">Consent</span></h2>
@@ -69,7 +64,7 @@
         </div>
       </section>
 
-      <section class="form-section" data-step="1" aria-labelledby="section-a" hidden>
+      <section class="form-section" aria-labelledby="section-a">
         <p class="section-number">01</p>
         <div class="section-content">
           <h2 id="section-a"><span class="lang-da">Om dig</span><span class="lang-en">About you</span></h2>
@@ -82,7 +77,7 @@
         </div>
       </section>
 
-      <section class="form-section" data-step="2" aria-labelledby="section-b" hidden>
+      <section class="form-section" aria-labelledby="section-b">
         <p class="section-number">02</p>
         <div class="section-content">
           <h2 id="section-b"><span class="lang-da">Hvor tryg føler du dig?</span><span class="lang-en">How safe do you feel?</span></h2>
@@ -91,7 +86,7 @@
         </div>
       </section>
 
-      <section class="form-section" data-step="3" aria-labelledby="section-c" hidden>
+      <section class="form-section" aria-labelledby="section-c">
         <p class="section-number">03</p>
         <div class="section-content">
           <h2 id="section-c"><span class="lang-da">Utryghed og transportvalg</span><span class="lang-en">Safety concerns and travel choices</span></h2>
@@ -100,7 +95,7 @@
         </div>
       </section>
 
-      <section class="form-section optional" data-step="4" aria-labelledby="section-d" hidden>
+      <section class="form-section optional" aria-labelledby="section-d">
         <p class="section-number">04</p>
         <div class="section-content">
           <div class="optional-badge"><span class="lang-da">Frivilligt afsnit</span><span class="lang-en">Optional section</span></div>
@@ -110,7 +105,7 @@
         </div>
       </section>
 
-      <section class="form-section" data-step="5" aria-labelledby="section-e" hidden>
+      <section class="form-section" aria-labelledby="section-e">
         <p class="section-number">05</p>
         <div class="section-content">
           <h2 id="section-e"><span class="lang-da">Prioriteter for Aarhus</span><span class="lang-en">Priorities for Aarhus</span></h2>
@@ -120,12 +115,7 @@
         </div>
       </section>
 
-      <nav class="form-navigation" aria-label="Survey sections">
-        <button id="previous-step" class="nav-button secondary" type="button" hidden><span class="lang-da">Tilbage</span><span class="lang-en">Back</span></button>
-        <button id="next-step" class="nav-button primary" type="button"><span class="lang-da">Næste</span><span class="lang-en">Next</span></button>
-      </nav>
-
-      <div class="submit-panel" hidden>
+      <div class="submit-panel">
         <div>
           <p class="eyebrow"><span class="lang-da">Klar til at sende?</span><span class="lang-en">Ready to submit?</span></p>
           <h2><span class="lang-da">Tak for dit bidrag.</span><span class="lang-en">Thank you for contributing.</span></h2>
