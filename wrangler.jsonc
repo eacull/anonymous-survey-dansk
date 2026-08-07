@@ -12,7 +12,7 @@
   ],
   "vars": {
     "SURVEY_RECIPIENT": "erik@technicull.ca",
-    "SURVEY_FROM": "Aarhus Safety Survey <survey@technicull.ca>"
+    "SURVEY_FROM": "Aarhus Safety Survey <erik@technicull.ca>"
   },
   "assets": {
     "directory": "./public",
