@@ -2,7 +2,8 @@
   "name": "anonymous-survey-dansk",
   "main": "src/index.js",
   "compatibility_date": "2026-08-07",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
