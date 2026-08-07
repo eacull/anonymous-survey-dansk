@@ -48,7 +48,7 @@ export async function onRequestPost(context){
 
   try{
     await context.env.EMAIL.send({
-      from: context.env.SURVEY_FROM,
+      from: {email: context.env.SURVEY_FROM, name: "Aarhus Safety Survey"},
       to: context.env.SURVEY_RECIPIENT,
       subject: "Anonymous Aarhus safety survey response",
       text: lines.join("\n")
