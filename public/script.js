@@ -77,8 +77,53 @@ document.querySelectorAll("fieldset[data-limit]").forEach(fieldset=>{
 });
 
 document.querySelector("#one-change").addEventListener("input",event=>document.querySelector("#char-count").textContent=event.target.value.length);
-const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight; document.querySelector("#progress-bar").style.width=`${max>0?Math.min(100,scrollY/max*100):0}%`;};
-addEventListener("scroll",progress,{passive:true}); addEventListener("resize",progress); progress();
+const stepNames = [
+  ["Samtykke","Consent"],
+  ["Om dig","About you"],
+  ["Oplevet tryghed","Perceived safety"],
+  ["Transportvalg","Travel choices"],
+  ["Oplevet utryghed","Safety experience"],
+  ["Prioriteter","Priorities"]
+];
+const sections=[...document.querySelectorAll(".form-section[data-step]")];
+const previousButton=document.querySelector("#previous-step");
+const nextButton=document.querySelector("#next-step");
+const submitPanel=document.querySelector(".submit-panel");
+let currentStep=0;
+
+function showStep(step,{focus=true}={}){
+  currentStep=Math.max(0,Math.min(step,sections.length-1));
+  sections.forEach((section,index)=>section.hidden=index!==currentStep);
+  previousButton.hidden=currentStep===0;
+  nextButton.hidden=currentStep===sections.length-1;
+  submitPanel.hidden=currentStep!==sections.length-1;
+  document.querySelector("#step-count").textContent=`${currentStep+1} / ${sections.length}`;
+  const [da,en]=stepNames[currentStep];
+  document.querySelector("#step-name").innerHTML=`<span class="lang-da">${da}</span><span class="lang-en">${en}</span>`;
+  document.querySelector("#progress-bar").style.width=`${((currentStep+1)/sections.length)*100}%`;
+  if(focus){
+    const heading=sections[currentStep].querySelector("h2");
+    if(heading){
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+    scrollTo({top:document.querySelector("#survey-form").offsetTop-70,behavior:"smooth"});
+  }
+}
+
+previousButton.addEventListener("click",()=>showStep(currentStep-1));
+nextButton.addEventListener("click",()=>{
+  if(currentStep===0 && !document.querySelector("#survey-form").elements.consent.checked){
+    document.querySelector(".consent-card").classList.add("invalid");
+    status.textContent=document.documentElement.lang==="en"?"Please confirm that you are aged 16 or older and consent to participate.":"Bekræft, at du er fyldt 16 år og giver samtykke til at deltage.";
+    document.querySelector("#survey-form").elements.consent.focus();
+    return;
+  }
+  document.querySelector(".consent-card").classList.remove("invalid");
+  status.textContent="";
+  showStep(currentStep+1);
+});
+showStep(0,{focus:false});
 
 function formObject(form){
   const result={};
