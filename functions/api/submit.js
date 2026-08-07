@@ -1,3 +1,5 @@
+import { Resend } from "resend";
+
 const allowedFields = new Set([
   "consent","age_group","gender","aarhus_connection","after_dark_frequency",
   "b1_day","b2_dark","b3_walk_alone","b4_wait_transport","b5_use_transport","b6_cycle_dark","b7_nightlife","b8_parks",
@@ -47,22 +49,20 @@ export async function onRequestPost(context){
   }
 
   try{
-    const response=await fetch("https://api.resend.com/emails",{
-      method:"POST",
-      headers:{
-        "Authorization":`Bearer ${context.env.RESEND_API_KEY}`,
-        "Content-Type":"application/json",
-        "Idempotency-Key":`aarhus-safety-survey/${crypto.randomUUID()}`
-      },
-      body:JSON.stringify({
-        from:context.env.SURVEY_FROM,
-        to:[context.env.SURVEY_RECIPIENT],
-        reply_to:context.env.SURVEY_RECIPIENT,
-        subject:"Anonymous Aarhus safety survey response",
-        text:lines.join("\n")
-      })
+    const apiKey=String(context.env.RESEND_API_KEY).trim().replace(/^['"]|['"]$/g,"");
+    const resend=new Resend(apiKey);
+    const {error}=await resend.emails.send({
+      from:context.env.SURVEY_FROM,
+      to:[context.env.SURVEY_RECIPIENT],
+      subject:"Anonymous Aarhus safety survey response",
+      text:lines.join("\n")
     });
-    if(!response.ok) throw new Error(`Resend returned ${response.status}`);
+    if(error){
+      const providerCode=clean(error.name || "unknown").slice(0,80);
+      const providerMessage=clean(error.message || "Request rejected").slice(0,200);
+      console.error("Resend rejected survey email",providerCode,providerMessage);
+      return json({error:"email_failed"},502);
+    }
     return json({ok:true});
   }catch(error){
     console.error("Survey email could not be sent through Resend",error instanceof Error?error.message:"unknown error");

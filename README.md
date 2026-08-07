@@ -14,9 +14,9 @@ The form posts to the Worker route at `/api/submit` and sends each response thro
 
 - `RESEND_API_KEY`: Cloudflare Worker secret containing a sending-only Resend API key
 - `SURVEY_RECIPIENT`: `erik@technicull.ca`
-- `SURVEY_FROM`: `Aarhus Safety Survey <survey@mail.technicull.ca>`
+- `SURVEY_FROM`: `Aarhus Safety Survey <survey@technicull.ca>`
 
-Verify `mail.technicull.ca` in Resend, add its SPF and DKIM records to Cloudflare DNS, and then set `RESEND_API_KEY` with `npx wrangler secret put RESEND_API_KEY` before testing live submissions.
+Verify `technicull.ca` in Resend, add its SPF and DKIM records to Cloudflare DNS, and then set `RESEND_API_KEY` with `npx wrangler secret put RESEND_API_KEY` before testing live submissions. The `mail.technicull.ca` hostname is reserved for Resend tracking.
 
 ## Local preview
 
