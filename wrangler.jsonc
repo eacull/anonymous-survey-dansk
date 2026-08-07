@@ -11,9 +11,16 @@
     }
   ],
   "vars": {
-    "SURVEY_RECIPIENT": "erik@technicull.ca",
-    "SURVEY_FROM": "Aarhus Safety Survey <erik@technicull.ca>"
+    "SURVEY_RECIPIENT": "ecull@outlook.com",
+    "SURVEY_FROM": "erik@technicull.ca"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "ecull@outlook.com",
+      "allowed_sender_addresses": ["erik@technicull.ca"]
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

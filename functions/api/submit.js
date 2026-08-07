@@ -1,5 +1,3 @@
-import { Resend } from "resend";
-
 const allowedFields = new Set([
   "consent","age_group","gender","aarhus_connection","after_dark_frequency",
   "b1_day","b2_dark","b3_walk_alone","b4_wait_transport","b5_use_transport","b6_cycle_dark","b7_nightlife","b8_parks",
@@ -17,6 +15,8 @@ const questionLabels = {
 
 const json = (body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const clean = value => String(value).replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim();
+const escapeHtml = value => clean(value).replace(/[&<>"']/g,character=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+const csvCell = value => `"${clean(value).replace(/"/g,'""')}"`;
 
 export async function onRequestPost(context){
   let body;
@@ -25,7 +25,7 @@ export async function onRequestPost(context){
   if(body.website) return json({ok:true});
   if(body.consent!=="yes") return json({error:"consent_required"},400);
   if(Number(body.elapsed_seconds)<3) return json({error:"submission_too_fast"},429);
-  if(!context.env.RESEND_API_KEY || !context.env.SURVEY_RECIPIENT || !context.env.SURVEY_FROM) return json({error:"service_not_configured"},503);
+  if(!context.env.EMAIL || !context.env.SURVEY_RECIPIENT || !context.env.SURVEY_FROM) return json({error:"service_not_configured"},503);
 
   for(const key of Object.keys(body)) if(!allowedFields.has(key)) return json({error:"unexpected_field"},400);
   for(const key of ["unsafe_factors","improvements"]){
@@ -34,9 +34,11 @@ export async function onRequestPost(context){
   }
   if(body.one_change && clean(body.one_change).length>500) return json({error:"text_too_long"},400);
 
+  const submittedAt=new Date().toISOString();
+  const rows=[];
   const lines=[
     "New anonymous Aarhus women's safety survey response",
-    `Submitted: ${new Date().toISOString()}`,
+    `Submitted: ${submittedAt}`,
     `Form language: ${body.language==="en"?"English":"Dansk"}`,
     "",
     "No name, email address, IP address, or exact location is included by the survey application.",
@@ -45,28 +47,27 @@ export async function onRequestPost(context){
   for(const [key,label] of Object.entries(questionLabels)){
     if(body[key]===undefined || body[key]==="") continue;
     const values=Array.isArray(body[key])?body[key]:[body[key]];
-    lines.push(`${label}: ${values.map(clean).join(", ")}`);
+    const answer=values.map(clean).join(", ");
+    rows.push({key,label,answer});
+    lines.push(`${label}: ${answer}`);
   }
 
+  const htmlRows=rows.map(({label,answer})=>`<tr><th style="padding:10px;border:1px solid #dce5df;text-align:left;vertical-align:top;background:#eef8f3;color:#0d3f30">${escapeHtml(label)}</th><td style="padding:10px;border:1px solid #dce5df;vertical-align:top">${escapeHtml(answer)}</td></tr>`).join("");
+  const html=`<!doctype html><html><body style="margin:0;padding:24px;background:#f7faf8;color:#17211d;font-family:Arial,sans-serif"><main style="max-width:760px;margin:auto;background:#fff;padding:24px;border-top:6px solid #176b4d"><h1 style="margin:0 0 8px;color:#0d3f30;font-size:24px">Anonymous Aarhus safety survey response</h1><p style="margin:0 0 6px"><strong>Submitted:</strong> ${escapeHtml(submittedAt)}</p><p style="margin:0 0 20px"><strong>Form language:</strong> ${body.language==="en"?"English":"Dansk"}</p><p style="padding:12px;background:#fff6df;border-left:4px solid #d69b2d">No name, email address, IP address, or exact location is included by the survey application.</p><table style="width:100%;border-collapse:collapse;font-size:14px">${htmlRows}</table><p style="margin:20px 0 0;color:#5f6c66;font-size:12px">A CSV copy is attached for easy aggregation in Excel.</p></main></body></html>`;
+  const csv=[["submitted_at","language","question_code","question","answer"],...rows.map(({key,label,answer})=>[submittedAt,body.language==="en"?"English":"Dansk",key,label,answer])].map(row=>row.map(csvCell).join(",")).join("\r\n");
+
   try{
-    const configuredKey=String(context.env.RESEND_API_KEY).trim();
-    const apiKey=configuredKey.match(/\bre_[A-Za-z0-9_-]+\b/)?.[0] || configuredKey.replace(/^['"]|['"]$/g,"");
-    const resend=new Resend(apiKey);
-    const {error}=await resend.emails.send({
-      from:context.env.SURVEY_FROM,
-      to:[context.env.SURVEY_RECIPIENT],
+    await context.env.EMAIL.send({
+      from:{email:context.env.SURVEY_FROM,name:"Aarhus Safety Survey"},
+      to:context.env.SURVEY_RECIPIENT,
       subject:"Anonymous Aarhus safety survey response",
-      text:lines.join("\n")
+      html,
+      text:lines.join("\n"),
+      attachments:[{content:csv,filename:`aarhus-safety-survey-${submittedAt.replace(/[:.]/g,"-")}.csv`,type:"text/csv",disposition:"attachment"}]
     });
-    if(error){
-      const providerCode=clean(error.name || "unknown").slice(0,80);
-      const providerMessage=clean(error.message || "Request rejected").slice(0,200);
-      console.error("Resend rejected survey email",providerCode,providerMessage);
-      return json({error:"email_failed"},502);
-    }
     return json({ok:true});
   }catch(error){
-    console.error("Survey email could not be sent through Resend",error instanceof Error?error.message:"unknown error");
+    console.error("Survey email could not be sent through Cloudflare",error instanceof Error?error.message:"unknown error");
     return json({error:"email_failed"},502);
   }
 }

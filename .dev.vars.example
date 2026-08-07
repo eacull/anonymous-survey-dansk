@@ -1,3 +1,2 @@
-RESEND_API_KEY="re_replace_with_a_test_key"
-SURVEY_RECIPIENT="erik@technicull.ca"
-SURVEY_FROM="Aarhus Safety Survey <erik@technicull.ca>"
+SURVEY_RECIPIENT="ecull@outlook.com"
+SURVEY_FROM="erik@technicull.ca"
