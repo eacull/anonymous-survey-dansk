@@ -4,6 +4,16 @@
   "compatibility_date": "2026-08-07",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "survey.technicull.ca",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "SURVEY_RECIPIENT": "erik@technicull.ca",
+    "SURVEY_FROM": "Aarhus Safety Survey <survey@mail.technicull.ca>"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

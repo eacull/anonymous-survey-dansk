@@ -10,13 +10,13 @@ A Danish-first, English-enabled anonymous web survey for a school fieldwork proj
 - Static files: `public/`
 - Worker entry point: `src/index.js`
 
-The form posts to the Worker route at `/api/submit`. Configure these production variables/secrets in Cloudflare:
+The form posts to the Worker route at `/api/submit` and sends each response through Resend. The production Worker is available at `survey.technicull.ca`, with its `workers.dev` address retained as a fallback.
 
-- `SURVEY_RECIPIENT`: the verified address that receives results
-- `SURVEY_FROM`: an address on a domain onboarded to Cloudflare Email Service
-- `EMAIL`: a Cloudflare Email Service send binding restricted to `SURVEY_RECIPIENT`
+- `RESEND_API_KEY`: Cloudflare Worker secret containing a sending-only Resend API key
+- `SURVEY_RECIPIENT`: `erik@technicull.ca`
+- `SURVEY_FROM`: `Aarhus Safety Survey <survey@mail.technicull.ca>`
 
-Enable Cloudflare Email Service for the sending domain and verify the recipient before testing live submissions.
+Verify `mail.technicull.ca` in Resend, add its SPF and DKIM records to Cloudflare DNS, and then set `RESEND_API_KEY` with `npx wrangler secret put RESEND_API_KEY` before testing live submissions.
 
 ## Local preview
 

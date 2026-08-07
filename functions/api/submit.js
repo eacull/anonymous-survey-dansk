@@ -23,7 +23,7 @@ export async function onRequestPost(context){
   if(body.website) return json({ok:true});
   if(body.consent!=="yes") return json({error:"consent_required"},400);
   if(Number(body.elapsed_seconds)<3) return json({error:"submission_too_fast"},429);
-  if(!context.env.EMAIL || !context.env.SURVEY_RECIPIENT || !context.env.SURVEY_FROM) return json({error:"service_not_configured"},503);
+  if(!context.env.RESEND_API_KEY || !context.env.SURVEY_RECIPIENT || !context.env.SURVEY_FROM) return json({error:"service_not_configured"},503);
 
   for(const key of Object.keys(body)) if(!allowedFields.has(key)) return json({error:"unexpected_field"},400);
   for(const key of ["unsafe_factors","improvements"]){
@@ -47,15 +47,25 @@ export async function onRequestPost(context){
   }
 
   try{
-    await context.env.EMAIL.send({
-      from: {email: context.env.SURVEY_FROM, name: "Aarhus Safety Survey"},
-      to: context.env.SURVEY_RECIPIENT,
-      subject: "Anonymous Aarhus safety survey response",
-      text: lines.join("\n")
+    const response=await fetch("https://api.resend.com/emails",{
+      method:"POST",
+      headers:{
+        "Authorization":`Bearer ${context.env.RESEND_API_KEY}`,
+        "Content-Type":"application/json",
+        "Idempotency-Key":`aarhus-safety-survey/${crypto.randomUUID()}`
+      },
+      body:JSON.stringify({
+        from:context.env.SURVEY_FROM,
+        to:[context.env.SURVEY_RECIPIENT],
+        reply_to:context.env.SURVEY_RECIPIENT,
+        subject:"Anonymous Aarhus safety survey response",
+        text:lines.join("\n")
+      })
     });
+    if(!response.ok) throw new Error(`Resend returned ${response.status}`);
     return json({ok:true});
   }catch(error){
-    console.error("Survey email could not be sent");
+    console.error("Survey email could not be sent through Resend",error instanceof Error?error.message:"unknown error");
     return json({error:"email_failed"},502);
   }
 }
