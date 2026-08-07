@@ -1,6 +1,15 @@
 {
-  "name": "aarhus-womens-safety-survey",
+  "name": "anonymous-survey-dansk",
+  "main": "src/index.js",
   "compatibility_date": "2026-08-07",
   "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": "."
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
 }
