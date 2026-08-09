@@ -62,16 +62,16 @@ function renderFindings(language){
 function renderSafety(language){
   document.querySelector("#safety-chart").innerHTML=safetyResults.map(item=>{
     const tone=item.average<3?" concern":item.average<4?" caution":"";
-    return `<div class="bar-row"><span class="bar-label">${item.code} · ${localLabel(item.label,language)}</span><span class="bar-track" role="img" aria-label="${localLabel(item.label,language)}: ${score(item.average,language)} ${language==="da"?"ud af":"out of"} 5"><span class="bar-fill${tone}" data-width="${item.average/5*100}"></span></span><span class="bar-value">${score(item.average,language)} / 5 · n=${item.n}</span></div>`;
+    const widthClass=`w-${Math.round(item.average/5*100)}`;
+    return `<div class="bar-row"><span class="bar-label">${item.code} · ${localLabel(item.label,language)}</span><span class="bar-track" role="img" aria-label="${localLabel(item.label,language)}: ${score(item.average,language)} ${language==="da"?"ud af":"out of"} 5"><span class="bar-fill${tone} ${widthClass}"></span></span><span class="bar-value">${score(item.average,language)} / 5 · n=${item.n}</span></div>`;
   }).join("");
-  document.querySelectorAll(".bar-fill[data-width]").forEach(bar=>bar.style.width=`${bar.dataset.width}%`);
 
   document.querySelector("#safety-table-head").innerHTML=`<tr><th>${language==="da"?"Situation":"Situation"}</th><th>${language==="da"?"Gns.":"Mean"}</th><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>N/A</th></tr>`;
   document.querySelector("#safety-table-body").innerHTML=safetyResults.map(item=>`<tr><td>${item.code} · ${localLabel(item.label,language)}</td><td>${score(item.average,language)}</td><td>${item.n}</td>${item.dist.map(value=>`<td>${value}</td>`).join("")}<td>${item.na}</td></tr>`).join("");
 }
 
 function resultCard(group, language){
-  const rows=group.items.map(([label,count])=>`<div class="mini-row"><span class="mini-label">${localLabel(label,language)}</span><span class="mini-track" aria-hidden="true"><span class="mini-fill" data-width="${pct(count)}"></span></span><span class="mini-value">${count} · ${pct(count)}%</span></div>`).join("");
+  const rows=group.items.map(([label,count])=>`<div class="mini-row"><span class="mini-label">${localLabel(label,language)}</span><span class="mini-track" aria-hidden="true"><span class="mini-fill w-${pct(count)}"></span></span><span class="mini-value">${count} · ${pct(count)}%</span></div>`).join("");
   const multi=group.multi?`<p class="section-note">${language==="da"?"Flere valg var mulige.":"Multiple selections were allowed."}</p>`:"";
   const note=group.note?`<p class="section-note"><strong>${localLabel(group.note,language)}</strong></p>`:"";
   return `<article class="result-card"><h3><span class="q-code">${group.code}</span>${localLabel(group.title,language)}</h3><div class="mini-bars">${rows}</div>${multi}${note}</article>`;
@@ -81,7 +81,6 @@ function renderGroups(language){
   [["sample-grid",resultGroups.sample],["concerns-grid",resultGroups.concerns],["experience-grid",resultGroups.experience],["solutions-grid",resultGroups.solutions]].forEach(([id,groups])=>{
     document.querySelector(`#${id}`).innerHTML=groups.map(group=>resultCard(group,language)).join("");
   });
-  document.querySelectorAll(".mini-fill[data-width]").forEach(bar=>bar.style.width=`${bar.dataset.width}%`);
 }
 
 function renderSuggestion(language){
