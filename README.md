@@ -23,3 +23,9 @@ Onboard `technicull.ca` under Cloudflare Email Service → Email Sending before 
 Serve the repository with Wrangler. To test locally, copy `.dev.vars.example` to `.dev.vars`, supply test values, and run `npx wrangler dev`.
 
 The site does not request names, contact details, exact locations, or incident descriptions. Survey answers are emailed and are not stored in a project database.
+
+## Results page
+
+`public/results.html` presents an aggregate, bilingual snapshot of the collected responses and is linked from the survey header and footer. It deliberately avoids publishing respondent-level rows, timestamps, or linked demographic profiles. Free-text suggestions must be reviewed, de-identified, and paraphrased before publication.
+
+Because submissions are delivered by email rather than stored in a database, the public results page is a curated snapshot rather than a live dashboard. Update `public/results.js` and the displayed update date only after reviewing each new batch for privacy.

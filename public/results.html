@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Samlede anonyme resultater fra undersøgelsen om kvinders tryghed i Aarhus.">
+  <title>Tryg i Aarhus · Resultater</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="results.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Gå til undersøgelsen / Go to survey">
+      <span class="brand-mark" aria-hidden="true">5</span>
+      <span><strong>Tryg i Aarhus</strong><small><span class="lang-da">FN's verdensmål 5</span><span class="lang-en">UN Sustainable Development Goal 5</span></small></span>
+    </a>
+    <div class="header-actions">
+      <a class="page-link" href="index.html"><span class="lang-da">Tag undersøgelsen</span><span class="lang-en">Take the survey</span></a>
+      <div class="language-switch" role="group" aria-label="Vælg sprog / Choose language">
+        <button type="button" data-language="da" aria-pressed="true">Dansk</button>
+        <button type="button" data-language="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="results-main">
+    <section class="results-hero">
+      <p class="eyebrow"><span class="lang-da">Samlede anonyme resultater</span><span class="lang-en">Aggregate anonymous results</span></p>
+      <h1><span class="lang-da">Hvad fortalte deltagerne os?</span><span class="lang-en">What did participants tell us?</span></h1>
+      <p class="lede"><span class="lang-da">Et øjebliksbillede af oplevet tryghed i Aarhus' offentlige rum. Resultaterne beskriver denne lille deltagergruppe og er ikke repræsentative for hele Aarhus.</span><span class="lang-en">A snapshot of perceived safety in Aarhus public spaces. These results describe this small participant group and are not representative of Aarhus as a whole.</span></p>
+      <p class="snapshot"><span class="lang-da">Svar indsamlet 7.–8. august 2026 · N/A er udeladt fra gennemsnit</span><span class="lang-en">Responses collected 7–8 August 2026 · N/A is excluded from averages</span></p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <aside class="results-note">
+      <p class="eyebrow"><span class="lang-da">Sådan skal siden læses</span><span class="lang-en">How to read this page</span></p>
+      <p><span class="lang-da">Alle lukkede svar vises som samlede optællinger. Fritekst er gennemgået, afidentificeret og omskrevet til et kort forslag. Ingen respondentprofiler eller tidsstempler offentliggøres.</span><span class="lang-en">All closed responses are shown as aggregate counts. Free text has been reviewed, de-identified, and paraphrased into a concise suggestion. No respondent profiles or timestamps are published.</span></p>
+    </aside>
+
+    <section class="results-section" aria-labelledby="findings-heading">
+      <header><div><p class="eyebrow"><span class="lang-da">Hovedfund</span><span class="lang-en">Key findings</span></p><h2 id="findings-heading"><span class="lang-da">Det tydeligste mønster</span><span class="lang-en">The clearest pattern</span></h2></div><p><span class="lang-da">Fundene er beskrivende. Med kun 11 svar bør små forskelle ikke overfortolkes.</span><span class="lang-en">The findings are descriptive. With only 11 responses, small differences should not be overinterpreted.</span></p></header>
+      <div class="findings-grid" id="findings-grid"></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="safety-heading">
+      <header><div><p class="eyebrow">B1–B8</p><h2 id="safety-heading"><span class="lang-da">Oplevet tryghed</span><span class="lang-en">Perceived safety</span></h2></div><p><span class="lang-da">Gennemsnit på en skala fra 1 (meget utryg) til 5 (meget tryg). Hver bjælke viser også antallet af gyldige svar.</span><span class="lang-en">Mean score from 1 (very unsafe) to 5 (very safe). Each bar also shows the number of valid responses.</span></p></header>
+      <div class="chart-panel"><div class="bar-chart" id="safety-chart"></div><div class="scale-key" aria-hidden="true"><span>0</span><span>5</span></div></div>
+      <div class="table-wrap"><table class="results-table"><thead id="safety-table-head"></thead><tbody id="safety-table-body"></tbody></table></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="sample-heading">
+      <header><div><p class="eyebrow">A1–A4</p><h2 id="sample-heading"><span class="lang-da">Om deltagergruppen</span><span class="lang-en">About the participant group</span></h2></div><p><span class="lang-da">Kategorierne vises separat. De kombineres ikke til individuelle profiler.</span><span class="lang-en">Categories are shown separately and are not combined into individual profiles.</span></p></header>
+      <div class="card-grid" id="sample-grid"></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="concerns-heading">
+      <header><div><p class="eyebrow">C1–C2</p><h2 id="concerns-heading"><span class="lang-da">Utryghed og rejsevalg</span><span class="lang-en">Safety concerns and travel choices</span></h2></div><p><span class="lang-da">Deltagerne kunne vælge flere svar, så procentdelene kan tilsammen overstige 100 %.</span><span class="lang-en">Participants could select multiple answers, so percentages may add to more than 100%.</span></p></header>
+      <div class="card-grid" id="concerns-grid"></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="experience-heading">
+      <header><div><p class="eyebrow">D1–D3</p><h2 id="experience-heading"><span class="lang-da">Oplevelse og kendskab til hjælp</span><span class="lang-en">Experience and knowledge of help</span></h2></div><p><span class="lang-da">Undersøgelsen spurgte ikke efter detaljer om hændelser.</span><span class="lang-en">The survey did not ask for incident details.</span></p></header>
+      <div class="card-grid" id="experience-grid"></div>
+    </section>
+
+    <section class="results-section" aria-labelledby="solutions-heading">
+      <header><div><p class="eyebrow">E1–E3</p><h2 id="solutions-heading"><span class="lang-da">Prioriteter og forslag</span><span class="lang-en">Priorities and suggestions</span></h2></div><p><span class="lang-da">Prioriteterne var et flervalgsspørgsmål. Tillidsscoren bruger kun numeriske svar.</span><span class="lang-en">Priorities were a multiple-choice question. The confidence mean uses numeric responses only.</span></p></header>
+      <div class="card-grid" id="solutions-grid"></div>
+      <div id="suggestions"></div>
+    </section>
+  </main>
+
+  <footer><span>Group 5 · SDG 5 · Aarhus</span><a href="index.html"><span class="lang-da">Tag undersøgelsen</span><span class="lang-en">Take the survey</span></a><span><span class="lang-da">Resultater opdateret 8. august 2026</span><span class="lang-en">Results updated 8 August 2026</span></span></footer>
+</body>
+</html>
