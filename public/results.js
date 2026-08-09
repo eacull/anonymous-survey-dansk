@@ -84,8 +84,10 @@ function renderGroups(language){
 }
 
 function renderSuggestion(language){
-  const quote=language==="da"?"Nød- eller tryghedsknapper på utrygge steder samt tydelig visuel vejledning om, hvad man kan gøre og hvor man kan få hjælp.":"Emergency or safety buttons in places that feel unsafe, plus clear visual guidance explaining what to do and where to get help.";
-  document.querySelector("#suggestions").innerHTML=`<article class="suggestion-card"><span class="privacy-badge">${language==="da"?"1 unikt fritekstforslag · afidentificeret":"1 unique free-text suggestion · de-identified"}</span><blockquote>“${quote}”</blockquote><small>${language==="da"?"Kort, kurateret omskrivning. Sted- og hændelsesoplysninger er udeladt for at beskytte anonymiteten.":"Concise curated paraphrase. Location and incident details were omitted to protect anonymity."}</small></article>`;
+  const quote=language==="da"?"Måske en slags tryghedsknap på steder, der kan føles utrygge … eller en form for visuel vejledning om, hvad man skal gøre, hvis man oplever noget utrygt.":"Maybe a kind of security button in places that could seem unsafe … or some sort of visual aid to help in what to do if experiencing something unsettling.";
+  const attribution=language==="da"?"Anonym respondent":"Anonymous respondent";
+  const note=language==="da"?"Citatet er forkortet, og en stedhenvisning er fjernet for at beskytte anonymiteten.":"The quotation has been shortened and a location reference removed to protect anonymity.";
+  document.querySelector("#suggestions").innerHTML=`<article class="suggestion-card"><blockquote><p>“${quote}”</p><footer class="quote-attribution">— ${attribution}</footer></blockquote><small>${note}</small></article>`;
 }
 
 function setLanguage(language){
