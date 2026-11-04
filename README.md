@@ -13,7 +13,7 @@ A Danish-first, English-enabled anonymous web survey for a school fieldwork proj
 The form posts to the Worker route at `/api/submit` and sends each response through Cloudflare Email Service. The production Worker is available at `survey.technicull.ca`, with its `workers.dev` address retained as a fallback.
 
 - `SURVEY_RECIPIENT`: `ecull@outlook.com`
-- `SURVEY_FROM`: `erik@technicull.ca`
+- `SURVEY_FROM`: `survey@technicull.ca`
 - `EMAIL`: Cloudflare Email Service binding restricted to the addresses above
 
 Onboard `technicull.ca` under Cloudflare Email Service → Email Sending before testing live submissions. Each email contains a formatted HTML table, a plain-text copy, and a CSV attachment for Excel aggregation.

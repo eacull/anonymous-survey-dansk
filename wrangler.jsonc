@@ -12,13 +12,13 @@
   ],
   "vars": {
     "SURVEY_RECIPIENT": "ecull@outlook.com",
-    "SURVEY_FROM": "erik@technicull.ca"
+    "SURVEY_FROM": "survey@technicull.ca"
   },
   "send_email": [
     {
       "name": "EMAIL",
       "destination_address": "ecull@outlook.com",
-      "allowed_sender_addresses": ["erik@technicull.ca"]
+      "allowed_sender_addresses": ["survey@technicull.ca"]
     }
   ],
   "assets": {
